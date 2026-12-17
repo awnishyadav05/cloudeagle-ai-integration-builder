@@ -21,7 +21,18 @@ _BACKEND_DIR = str(Path(__file__).resolve().parents[2])
 
 def _build_restricted_env() -> dict[str, str]:
     """Build minimal subprocess environment, explicitly stripping host/API secrets."""
-    allowed_os_vars = ("PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "PATHEXT")
+    allowed_os_vars = (
+        "PATH",
+        "SYSTEMROOT",
+        "WINDIR",
+        "COMSPEC",
+        "TEMP",
+        "TMP",
+        "PATHEXT",
+        "LD_LIBRARY_PATH",
+        "LANG",
+        "LC_ALL",
+    )
     clean_env: dict[str, str] = {}
     for key in allowed_os_vars:
         if key in os.environ:

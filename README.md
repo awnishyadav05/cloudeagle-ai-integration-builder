@@ -81,3 +81,15 @@ pytest tests -v
 npx tsc --noEmit
 npm run build
 ```
+
+### 4. Streamlit App & 1-Click Cloud Deploy
+
+Run the Streamlit UI locally (connects directly to `backend/app` modules and the isolated `_sandbox_worker.py` subprocess):
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Deploy directly to **Streamlit Community Cloud** from this repository (`mainModule`: `streamlit_app.py`):
+- [Deploy on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=awnishyadav05/cloudeagle-ai-integration-builder&branch=main&mainModule=streamlit_app.py)
