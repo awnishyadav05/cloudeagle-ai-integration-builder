@@ -1,0 +1,1 @@
+"""Hardened Connector SDK."""
