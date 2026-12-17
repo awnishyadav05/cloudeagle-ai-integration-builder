@@ -5,6 +5,7 @@ A production-grade prototype of CloudEagle's **AI-Generated Integration Builder*
 > **Zero-Config & Live LLM Note:** Runs zero-config out of the box via deterministic synthesis (`Engine: Deterministic Fallback` in the UI) so reviewers can test offline immediately, and switches automatically to live Gemini LLM generation when `GEMINI_API_KEY` is added to `backend/.env`.
 
 ### Submission Links & Deliverables
+- **Live Deployed App (Streamlit Cloud):** [CloudEagle AI Integration Builder (Live)](https://awnishyadav05-cloudeagle-ai-integration-bu-streamlit-app-imapgt.streamlit.app/)
 - **Executive PDF Report:** [CloudEagle_AI_Integration_Builder_Report.pdf](./CloudEagle_AI_Integration_Builder_Report.pdf)
 - **Deliverable 1 (Figma UI Blueprint):** [CloudEagle AI Integration Builder - UI Blueprint](https://www.figma.com/design/xY3fqEUgeKoh44xrvE3PLb) & [docs/FIGMA_DESIGN_SPEC.md](./docs/FIGMA_DESIGN_SPEC.md)
 - **Architecture Flow (FigJam):** [CloudEagle AI Integration Builder - Safeguards & Architecture Flow](https://www.figma.com/board/Gce5OPW3eXOSRoZa0zyqzC)
