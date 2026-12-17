@@ -2,6 +2,15 @@
 
 A production-grade prototype of CloudEagle's **AI-Generated Integration Builder**, enabling IT Admins and Platform Engineers to ingest any SaaS API documentation (flagship example: **Calendly API v2**), synthesize a hardened Python connector subclassing CloudEagle's `BaseConnector` SDK, verify it with a static Python AST security scanner and dual-layer isolated sandbox, and govern rollout via Tiered Promotion, Shadow Sync, and an instant Kill-Switch.
 
+> **Zero-Config & Live LLM Note:** Runs zero-config out of the box via deterministic synthesis (`Engine: Deterministic Fallback` in the UI) so reviewers can test offline immediately, and switches automatically to live Gemini LLM generation when `GEMINI_API_KEY` is added to `backend/.env`.
+
+### Submission Links & Deliverables
+- **Executive PDF Report:** [CloudEagle_AI_Integration_Builder_Report.pdf](./CloudEagle_AI_Integration_Builder_Report.pdf)
+- **Deliverable 1 (Figma UI Blueprint):** [CloudEagle AI Integration Builder - UI Blueprint](https://www.figma.com/design/xY3fqEUgeKoh44xrvE3PLb) & [docs/FIGMA_DESIGN_SPEC.md](./docs/FIGMA_DESIGN_SPEC.md)
+- **Architecture Flow (FigJam):** [CloudEagle AI Integration Builder - Safeguards & Architecture Flow](https://www.figma.com/board/Gce5OPW3eXOSRoZa0zyqzC)
+- **Deliverable 2 (Safeguards & Governance):** [docs/SAFEGUARDS_AND_GOVERNANCE.md](./docs/SAFEGUARDS_AND_GOVERNANCE.md)
+- **Deliverable 3 (AI Model Architecture):** [docs/AI_MODEL_ARCHITECTURE.md](./docs/AI_MODEL_ARCHITECTURE.md)
+
 ---
 
 ## Repository Structure
@@ -37,22 +46,24 @@ cloudeagle-ai-integration-builder/
 
 ---
 
-## Quickstart Commands
+## Quickstart Commands (Fresh Clone)
 
 ### 1. Backend Setup & Run (FastAPI + Uvicorn)
 
-```powershell
+```bash
 cd backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pytest tests -v
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 > Optional: Copy `.env.example` to `backend/.env` and set `GEMINI_API_KEY` + `LLM_MODEL=gemini-2.5-flash` to enable live Gemini LLM generation. Without an API key, the backend cleanly uses the deterministic fallback engine.
 
 ### 2. Frontend Setup & Run (Vite + React + TypeScript)
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
@@ -62,13 +73,11 @@ Open `http://localhost:5173` (Vite proxies `/api/*` to `http://127.0.0.1:8000`).
 
 ### 3. Run Automated Tests & Builds
 
-```powershell
-# Backend unit, security & E2E tests
-cd backend
-.\.venv\Scripts\python.exe -m pytest tests -v
+```bash
+# Backend unit, security & E2E tests (inside backend/ with .venv active)
+pytest tests -v
 
-# Frontend strict TypeScript check & production bundle
-cd ..\frontend
+# Frontend strict TypeScript check & production bundle (inside frontend/)
 npx tsc --noEmit
 npm run build
 ```
